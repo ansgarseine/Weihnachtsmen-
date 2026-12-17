@@ -298,15 +298,18 @@ const MENUS = [
       { name: "Frühstücksspeck (Bacon-Scheiben)", amount: 1.5, unit: "Scheiben", cat: "Fleisch & Wurst" },
       { name: "Muskatnuss, Salz & Pfeffer", amount: 1, unit: "Prise", cat: "Gewürze & Öle", fixed: true }
     ],
-    devices: [
-      { device: "Induktionsherd", text: "Großen Suppentopf am 23.12. vorkochen und über die Feiertage bei Bedarf sanft erhitzen." },
-      { device: "Cosori Dual TwinFry", text: "Bacon-Scheiben bei 190 °C ca. 6–8 Min. kross backen, zerbröseln und in ein Schälchen füllen." }
+    devices: n => [
+      { device: 'Induktionsherd', text: `Suppe am 23.12. vorkochen, bei Bedarf sanft erhitzen (ca. ${(n*0.35).toFixed(1).replace(".",",")} l). ${n<=14?"Ein großer Topf reicht.":"Für "+n+" Personen auf "+Math.ceil(n/14)+" großer Topf verteilen (oder nacheinander garen)."}` },
+      (n<=8 ? { device: 'Cosori Dual TwinFry', text: `Speck bei 190 °C 6–8 Min., ${n<=4?"eine Kammer reicht":"beide Kammern nutzen"}.` } : { device: 'Umluft-Backofen (5 Einschübe)', text: `Speck für ${n} Personen auf ${Math.ceil(n/10)} Blech(en) mit Backpapier bei 200 °C ca. 10–12 Min. knusprig backen.` })
     ],
     steps: [
-      "Schalotten und geschälte Kartoffeln klein würfeln und in Butter im großen Topf glasig dünsten.",
-      "Maronen grob hacken, kurz mitrösten und mit Fond ablöschen. Ca. 15–20 Minuten weich köcheln.",
-      "Sahne zugeben, alles sehr fein pürieren und mit Salz, Pfeffer und frisch geriebenem Muskat abschmecken.",
-      "Zum Servieren mit knusprigem TwinFry-Speck oder einem Klecks geschlagener Sahne garnieren."
+      "Schalotten fein würfeln. Kartoffeln schälen und in ca. 1 cm große Würfel schneiden, damit sie gleichmäßig garen.",
+      "Butter im großen Topf bei mittlerer Hitze schmelzen. Schalotten 3–4 Min. glasig dünsten, sie sollen nicht bräunen.",
+      "Maronen grob hacken, mit den Kartoffeln zugeben und 3 Min. mitrösten. Das gibt ein nussiges Aroma.",
+      "Mit Fond ablöschen, aufkochen und zugedeckt 20 Min. leise köcheln, bis sich die Kartoffeln leicht zerdrücken lassen.",
+      "Sahne zugeben und 1–2 Min. sehr fein pürieren. Ist die Suppe zu dick, mit etwas Fond oder Wasser verdünnen. Mit Salz, Pfeffer und Muskat abschmecken.",
+      "Speck knusprig garen (siehe Geräte-Einsatz), auf Küchenpapier abtropfen lassen und zerbröseln.",
+      "Vorkochen: Suppe rasch abkühlen und kühl lagern. Beim Aufwärmen auf kleiner Stufe rühren und einmal richtig heiß werden lassen. Speck und einen Klecks Sahne separat dazustellen."
     ]
   },
   {
@@ -335,24 +338,28 @@ const MENUS = [
       { name: "Zucker (für Schokotörtchen)", amount: 25, unit: "g", cat: "Backen & Süßes" },
       { name: "Weizenmehl Type 405 (für Schokotörtchen)", amount: 15, unit: "g", cat: "Backwaren & Getreide" }
     ],
-    devices: [
-      { device: "Induktionsherd", text: "Rouladen am 23.12. im großen Bräter 1,5–2 Std. schmoren; Rotkohl & Knödeltopf parallel erhitzen." },
-      { device: "Umluft-Backofen (5 Einschübe)", text: "Vorbereitete Schokotörtchen bei 200 °C Umluft exakt 10–12 Min. frisch backen (Kern bleibt flüssig)." },
-      { device: "Cosori Dual TwinFry", text: "Übrig gebliebene Knödelscheiben am Folgetag bei 180 °C 6 Min. in etwas Butter goldbraun rösten." }
+    devices: n => [
+      { device: 'Induktionsherd', text: `Rouladen am 23.12. schmoren. ${n<=8?"Ein Bräter reicht.":"Für "+n+" Personen auf "+Math.ceil(n/8)+" Bräter verteilen (oder nacheinander garen)."}` },
+      { device: 'Umluft-Backofen (5 Einschübe)', text: `Schokotörtchen bei 200 °C Umluft 10–12 Min. backen: ${n} Förmchen auf ${Math.ceil(n/12)} Blech(en).` },
+      { device: 'Cosori Dual TwinFry', text: `Nur für Reste: Knödelscheiben bei 180 °C ca. 6 Min. rösten, einlagig und bei Bedarf in mehreren Durchgängen.` }
     ],
     steps: [
-      "Rouladen salzen, pfeffern, mit Senf bestreichen und mit Speck, Zwiebelstreifen und Gewürzgurkenstreifen belegen. Aufrollen und fixieren.",
-      "Im großen Bräter rundherum scharf anbraten, herausnehmen. Suppengrün und Tomatenmark anrösten, mit Rotwein ablöschen und Rinderfond angießen.",
-      "Rouladen einlegen und zugedeckt ca. 1,5–2 Stunden weich schmoren. Soße passieren/binden.",
-      "Mitmach-Aufgabe: Gäste können Brötchenwürfel mit warmer Milch, Ei, Zwiebelwürfeln und Petersilie zu Semmelknödeln formen (20 Min. in siedendem Salzwasser ziehen lassen). Rotkohl mit Preiselbeeren verfeinern.",
-      "Dessert: Schokolade und Butter schmelzen, Eier und Zucker schaumig schlagen, Mehl unterheben, in gefettete Förmchen füllen und kaltstellen. Bei Bedarf 10–12 Min. backen."
+      "Rouladen trocken tupfen, ausbreiten, salzen, pfeffern und dünn mit Senf bestreichen. Mit Speck, Zwiebelstreifen und Gurke belegen.",
+      "Längsseiten etwas einschlagen, straff aufrollen und mit Rouladennadeln oder Küchengarn fixieren.",
+      "In heißem Öl oder Butterschmalz portionsweise rundum 6–8 Min. kräftig braun anbraten, dann herausnehmen.",
+      "Gewürfeltes Suppengrün und übrige Zwiebeln im Bratfett anrösten, Tomatenmark 2 Min. mitrösten. Mit Rotwein in zwei Portionen ablöschen und jeweils fast einkochen.",
+      "Fond angießen, Rouladen einlegen und zugedeckt 1,5–2 Std. leise schmoren, ab und zu wenden. Sie sind fertig, wenn eine Gabel leicht hineingleitet.",
+      "Rouladen herausnehmen, Soße durch ein Sieb streichen, nach Wunsch mit etwas angerührter Speisestärke binden und abschmecken.",
+      "Semmelknödel: Brötchen würfeln, mit warmer Milch übergießen, 15 Min. ziehen lassen. Mit Ei, gedünsteten Zwiebeln, Petersilie und Salz vermengen, mit nassen Händen formen und 20 Min. in siedendem (nicht sprudelndem) Salzwasser ziehen lassen. Erst einen Probeknödel garen.",
+      "Rotkohl mit Preiselbeeren 15 Min. sanft erhitzen.",
+      "Törtchen: Schokolade mit Butter schmelzen, Eier mit Zucker hell-schaumig schlagen, Schokomasse und Mehl unterheben. In gefettete Förmchen zu ¾ füllen, kalt stellen und vor dem Servieren backen. Kalt aus dem Kühlschrank eher 12 Min."
     ]
   },
   {
     id: "schweinefilet",
     tabLabel: "🥓 Schweinefilet",
     title: "Menü 2: Schweinefilet im Speckmantel, Pilzrahm, Kroketten & Spekulatius-Tiramisu",
-    subtitle: "Perfekt à la minute aus der TwinFry für kleckerweise eintreffende Gäste",
+    subtitle: "Gut vorzubereiten für kleckerweise eintreffende Gäste",
     defaultServings: 6,
     ingredients: [
       { name: "Schweinefilet", amount: 180, unit: "g", cat: "Fleisch & Wurst" },
@@ -368,15 +375,18 @@ const MENUS = [
       { name: "Starker Espresso (kalt, Dessert)", amount: 30, unit: "ml", cat: "Getränke & Wein" },
       { name: "Puderzucker & Backkakao (Dessert)", amount: 15, unit: "g", cat: "Backen & Süßes" }
     ],
-    devices: [
-      { device: "Cosori Dual TwinFry", text: "Kammer 1: Schweinefilet-Medaillons bei 180 °C ca. 12–15 Min. | Kammer 2: Kroketten bei 195 °C ca. 14 Min. (Sync Finish aktivieren!)." },
-      { device: "Induktionsherd", text: "Große Menge Champignon-Rahmsoße vorab kochen und auf kleiner Stufe warmhalten." }
+    devices: n => [
+      ...(n<=3 ? [{ device: 'Cosori Dual TwinFry', text: `Kammer 1: Medaillons bei 180 °C 12–15 Min. | Kammer 2: Kroketten bei 195 °C ca. 14 Min. (Sync Finish).` }] : n<=6 ? [{ device: 'Cosori Dual TwinFry', text: `Medaillons auf beide Kammern verteilen, einlagig, 180 °C 12–15 Min.` }, { device: 'Umluft-Backofen (5 Einschübe)', text: `Kroketten auf ${Math.ceil(n/4)} Blech(en) bei 200 °C Umluft ca. 20–25 Min., nach der Hälfte wenden.` }] : [{ device: 'Umluft-Backofen (5 Einschübe)', text: `Für ${n} Personen reicht die Cosori nicht. Bei 200 °C Umluft: Kroketten auf ${Math.ceil(n/4)} Blech(en) 20–25 Min., Medaillons auf ${Math.ceil(n/8)} Blech(en) 15–18 Min. (nach den Kroketten einschieben). ${Math.ceil(n/4)+Math.ceil(n/8)>5?"Mehr als 5 Bleche: in zwei Durchgängen garen.":"Alles passt gleichzeitig; bei vollem Ofen Bleche einmal tauschen und etwas mehr Zeit einplanen."}` }]),
+      { device: 'Induktionsherd', text: `Pilzrahmsoße vorab kochen und warmhalten. ${n<=12?"Ein breiter Topf reicht.":"Für "+n+" Personen auf "+Math.ceil(n/12)+" breiter Topf verteilen (oder nacheinander garen)."}` }
     ],
     steps: [
-      "Mitmach-Aufgabe: Gäste putzen und schneiden Champignons, während das Schweinefilet in ca. 3 cm dicke Medaillons geschnitten und mit Speck umwickelt wird.",
-      "Für die Soße Schalotten und Pilze kräftig anbraten, mit Fond und Sahne ablöschen, sämig einkochen und würzen.",
-      "Sobald Gäste essen möchten, Medaillons in Kammer 1 und Kroketten in Kammer 2 der Cosori TwinFry mit Sync-Finish gleichzeitig fertig garen.",
-      "Dessert (Vortag): Mascarpone, Quark und Puderzucker glatt rühren. Spekulatius kurz in kalten Espresso tauchen und abwechselnd mit Creme in Gläser schichten; vor dem Servieren mit Kakao bestäuben."
+      "Dessert am Vortag: Mascarpone, Quark und Puderzucker glatt rühren. Spekulatius nur kurz in kalten Espresso tauchen, abwechselnd mit der Creme in Gläser schichten und mindestens 4 Std. kühlen. Erst vor dem Servieren mit Kakao bestäuben.",
+      "Champignons trocken putzen und in Scheiben schneiden, Schalotten fein würfeln.",
+      "Pilze in heißer Pfanne portionsweise ohne Gedränge 5–6 Min. braun braten, Schalotten kurz mitdünsten. Erst danach salzen.",
+      "Mit Fond ablöschen, fast zur Hälfte einkochen, Sahne zugeben und 5–8 Min. sämig köcheln. Mit Salz, Pfeffer und nach Geschmack etwas Senf oder Zitrone abschmecken.",
+      "Filet von Sehnen und Silberhaut befreien, in ca. 3 cm dicke Medaillons schneiden, mit Speck umwickeln und bei Bedarf mit Zahnstocher fixieren. Pfeffern, wenig salzen.",
+      "Optional die Medaillons je Seite 1 Min. scharf anbraten, das gibt mehr Aroma (dann Garzeit etwas verkürzen).",
+      "Medaillons und Kroketten wie im Geräte-Einsatz garen. Ziel sind 63 °C Kerntemperatur. Danach das Fleisch 5 Min. ruhen lassen."
     ]
   },
   {
@@ -399,15 +409,19 @@ const MENUS = [
       { name: "Knoblauchzehe", amount: 0.25, unit: "Stück", cat: "Obst, Gemüse & Kräuter" },
       { name: "Vanille- oder Walnusseis (Tag-3-Dessert)", amount: 120, unit: "ml", cat: "Tiefkühl" }
     ],
-    devices: [
-      { device: "Induktionsherd", text: "Kalbsbäckchen im Bräter scharf anbraten und 2,5–3 Stunden sanft schmoren." },
-      { device: "Umluft-Backofen (5 Einschübe)", text: "Kartoffelgratin in einer oder mehreren Auflaufformen bei 180 °C Umluft ca. 45 Min. goldbraun backen." }
+    devices: n => [
+      { device: 'Induktionsherd', text: `Bäckchen anbraten und 2,5–3 Std. schmoren. ${n<=8?"Ein Bräter reicht.":"Für "+n+" Personen auf "+Math.ceil(n/8)+" Bräter verteilen (oder nacheinander garen)."}` },
+      { device: 'Umluft-Backofen (5 Einschübe)', text: `Gratin bei 180 °C Umluft 45–60 Min. in ${Math.ceil(n/5)} Auflaufform(en) (ca. 30×20 cm), je eine pro Ebene.` }
     ],
     steps: [
-      "Kalbsbäckchen salzen, pfeffern und im Bräter rundherum kräftig anbraten. Herausnehmen.",
-      "Gewürfeltes Wurzelgemüse, Zwiebeln und Tomatenmark anrösten, nach und nach mit Rotwein ablöschen und einkochen lassen. Fond angießen, Bäckchen einlegen und 2,5–3 Stunden butterzart schmoren.",
-      "Mitmach-Aufgabe: Gäste schälen und hobeln Kartoffeln in dünne Scheiben. Mit gewürzter Sahne-Milch-Knoblauch-Mischung und Käse in Auflaufformen schichten und im Umluftofen backen.",
-      "Entspannter Ausklang: Als Dessert gibt es unkompliziert Eis aus dem Gefrierfach (optional mit heißen Kirschen oder Espresso)."
+      "Bäckchen trocken tupfen, salzen und pfeffern. Portionsweise in heißem Butterschmalz rundum dunkel anbraten und herausnehmen.",
+      "Wurzelgemüse und Zwiebeln in ca. 1 cm Würfel schneiden, im Bratfett 8 Min. rösten. Tomatenmark 2 Min. mitrösten.",
+      "Mit Rotwein in zwei bis drei Portionen ablöschen und jeweils sirupartig einkochen.",
+      "Fond angießen, Bäckchen einlegen (zu etwa ¾ bedeckt) und zugedeckt 2,5–3 Std. sehr sanft schmoren. Fertig, wenn sie sich mit der Gabel fast zerteilen lassen.",
+      "Fleisch herausnehmen, Soße passieren, einkochen und abschmecken. Bäckchen wieder einlegen. Am Vortag zubereitet schmecken sie noch besser.",
+      "Gratin: Kartoffeln schälen und 2–3 mm dünn hobeln, nicht wässern (die Stärke bindet). Sahne, Milch, Knoblauch, Salz, Pfeffer und Muskat verrühren.",
+      "Kartoffeln dachziegelartig in gefettete Formen schichten, Mischung darübergießen, Käse aufstreuen. Backen, bis ein Messer ohne Widerstand hineingeht; bräunt es zu früh, mit Alufolie abdecken. Vor dem Servieren 10 Min. ruhen lassen.",
+      "Dessert: Eis 10 Min. vorher antauen lassen, nach Wunsch mit heißen Kirschen oder Espresso servieren."
     ]
   },
   {
@@ -427,14 +441,17 @@ const MENUS = [
       { name: "Semmelknödel (Kochbeutel oder frisch)", amount: 1.5, unit: "Stück", cat: "Vorrat & Konserven" },
       { name: "Speiseeis nach Wahl (Dessert)", amount: 120, unit: "ml", cat: "Tiefkühl" }
     ],
-    devices: [
-      { device: "Induktionsherd / Backofen", text: "Am 23.12. anbraten und 2,5 Stunden schmoren; über Nacht im Sud ruhen lassen, kalt in Scheiben schneiden und in der Soße erwärmen." }
+    devices: n => [
+      { device: 'Induktionsherd / Backofen', text: `Am 23.12. 2,5–3 Std. schmoren. ${n<=8?"Ein Bräter reicht.":"Auf "+Math.ceil(n/8)+" Bräter verteilen; im Ofen bei 160 °C Umluft zugedeckt haben sie gemeinsam Platz."}` }
     ],
     steps: [
-      "Rinderbraten kräftig würzen, im Bräter rundherum scharf anbraten und beiseitestellen.",
-      "Gemüsewürfel und Tomatenmark anrösten, mit Rotwein ablöschen, Fond zugeben und den Braten zugedeckt ca. 2,5 Stunden schmoren.",
-      "Tipp: Abgekühlt lässt sich der Braten hauchdünn und sauber in Scheiben schneiden – diese dann einfach wieder in die heiße Soße legen.",
-      "Mit Rotkohl und Semmelknödeln servieren; danach entspannt Eis als Dessert."
+      "Braten 1 Std. vorher aus dem Kühlschrank nehmen, trocken tupfen, kräftig salzen und pfeffern.",
+      "In heißem Butterschmalz rundum 8–10 Min. dunkelbraun anbraten und herausnehmen.",
+      "Gewürfeltes Suppengrün und Zwiebeln rösten, Tomatenmark 2 Min. mitrösten. Mit Wein portionsweise ablöschen und einkochen.",
+      "Fond zugeben, Braten einlegen (etwa halb bedeckt) und zugedeckt 2,5–3 Std. leise schmoren, einmal pro Stunde wenden.",
+      "Über Nacht im Sud kühlen. Am nächsten Tag kalt quer zur Faser in ca. 1 cm Scheiben schneiden.",
+      "Soße entfetten, passieren, einkochen und abschmecken. Scheiben darin 20 Min. sanft erwärmen, nicht kochen.",
+      "Rotkohl erhitzen und Knödel nach Packung in siedendem Salzwasser garen. Zum Dessert Eis servieren."
     ]
   },
   {
@@ -456,16 +473,18 @@ const MENUS = [
       { name: "Schnittlauch (frisch)", amount: 0.25, unit: "Bund", cat: "Obst, Gemüse & Kräuter" },
       { name: "Lorbeerblatt, Pfefferkörner & Piment", amount: 1, unit: "Prise", cat: "Gewürze & Öle", fixed: true }
     ],
-    devices: [
-      { device: "Induktionsherd", text: "Großen Suppentopf mit Tafelspitz ca. 2,5–3 Std. knapp unter dem Siedepunkt simmern lassen – kann auf Stufe 1–2 problemlos warmgehalten werden." },
-      { device: "Cosori Dual TwinFry", text: "Optional: Vorgekochte Bouillonkartoffeln bei 190 °C 10 Min. mit etwas Butter & Rosmarin knusprig rösten." }
+    devices: n => [
+      { device: 'Induktionsherd', text: `Tafelspitz 2,5–3 Std. knapp unter dem Siedepunkt ziehen lassen. ${n<=12?"Ein großer Topf (ca. 10 l) reicht.":"Für "+n+" Personen auf "+Math.ceil(n/12)+" großer Topf (ca. 10 l) verteilen (oder nacheinander garen)."}` },
+      (n<=4 ? { device: 'Cosori Dual TwinFry', text: `Optional: gegarte Kartoffeln in beiden Kammern bei 190 °C ca. 10 Min. mit Butter und Rosmarin rösten.` } : { device: 'Umluft-Backofen (5 Einschübe)', text: `Optional: gegarte Kartoffeln auf ${Math.ceil(n/5)} Blech(en) bei 210 °C Umluft ca. 20 Min. mit Butter und Rosmarin rösten.` })
     ],
     steps: [
-      "Ungewaschene, halbierte Zwiebel mit der Schnittfläche nach unten im großen Topf dunkelbraun anrösten (gibt Farbe und Aroma).",
-      "Ca. 2–2,5 Liter Wasser aufgießen, Markknochen und Gewürze zugeben. Wenn das Wasser siedet, den Tafelspitz einlegen (so schließen sich die Poren) und ca. 2 Stunden sanft simmern lassen.",
-      "Geputztes Suppengrün zugeben und weitere 45–60 Minuten garen, bis der Tafelspitz butterzart ist.",
-      "Mitmach-Aufgabe: Gäste schälen Kartoffeln und garen sie in etwas abgeschöpfter Rinderbrühe (Bouillonkartoffeln).",
-      "Für die Meerrettichsoße: Butter schmelzen, Mehl anschwitzen, mit Rinderbrühe und Sahne aufgießen, 5 Min. köcheln und Meerrettich sowie Schnittlauch unterrühren. Tafelspitz quer zur Faser aufschneiden."
+      "Zwiebel mit Schale halbieren und mit der Schnittfläche im trockenen Topf dunkelbraun rösten.",
+      "Wasser aufgießen, bis das Fleisch später gut bedeckt ist. Markknochen, Gewürze und Salz zugeben und aufkochen.",
+      "Tafelspitz einlegen, Hitze reduzieren, sodass nur kleine Bläschen aufsteigen. Ca. 2 Std. offen ziehen lassen, Schaum abschöpfen.",
+      "Geputztes Suppengrün zugeben und 45–60 Min. weitergaren, bis eine Gabel leicht hineingeht.",
+      "Kartoffeln schälen, in Würfel schneiden und in abgeschöpfter Brühe ca. 20 Min. garen.",
+      "Soße: Butter schmelzen, Mehl 1–2 Min. hell anschwitzen, nach und nach ca. 100 ml Brühe pro Person und die Sahne einrühren. 5–10 Min. köcheln, Meerrettich erst am Ende unterrühren und abschmecken.",
+      "Fleisch 10 Min. ruhen lassen, quer zur Faser in Scheiben schneiden, mit etwas Brühe beträufeln und mit Schnittlauch servieren."
     ]
   },
   {
@@ -486,16 +505,18 @@ const MENUS = [
       { name: "Apfelrotkraut (Glas/Beutel)", amount: 150, unit: "g", cat: "Vorrat & Konserven" },
       { name: "Kartoffelknödel-Teig (Kühlregal) oder Knödel", amount: 200, unit: "g", cat: "Kühlregal & Milchprodukte" }
     ],
-    devices: [
-      { device: "Induktionsherd / Backofen", text: "Im großen Bräter 2–2,5 Stunden schmoren; lässt sich perfekt am Vortag komplett zubereiten." },
-      { device: "Cosori Dual TwinFry", text: "Übrige Kartoffelknödel in Scheiben schneiden und bei 185 °C 8 Min. goldbraun aufbacken." }
+    devices: n => [
+      { device: 'Induktionsherd / Backofen', text: `2–2,5 Std. schmoren, gern am Vortag. ${n<=8?"Ein Bräter reicht.":"Auf "+Math.ceil(n/8)+" Bräter verteilen; im Ofen bei 160 °C Umluft zugedeckt haben sie gemeinsam Platz."}` },
+      { device: 'Cosori Dual TwinFry', text: `Nur für Reste: Knödelscheiben bei 185 °C ca. 8 Min., einlagig und bei Bedarf in mehreren Durchgängen.` }
     ],
     steps: [
-      "Falls nicht fertig eingelegt gekauft: Rinderbraten 3–4 Tage vorab in Rotwein, Rotweinessig, Wasser, Zwiebeln und Gewürzen im Kühlschrank beizen.",
-      "Braten trocken tupfen, im großen Bräter scharf anbraten. Gewürfeltes Suppengrün, Zwiebeln und Tomatenmark anrösten.",
-      "Mit etwas Beize (oder Rotwein) und Rinderfond ablöschen, Braten einlegen und 2–2,5 Stunden weich schmoren.",
-      "Braten herausnehmen, Soße durch ein Sieb streichen und mit zerbröseltem Soßenlebkuchen (und optional Rosinen) sämig einkochen.",
-      "Mitmach-Aufgabe: Gäste formen aus dem Kartoffelknödel-Teig gleichmäßige Knödel (20 Min. in heißem Wasser ziehen lassen) und erwärmen das Rotkraut."
+      "Falls nicht fertig eingelegt: Rotwein, Rotweinessig und Wasser zu gleichen Teilen mit Zwiebeln, Lorbeer, Nelken, Wacholder und Pfeffer aufkochen, abkühlen lassen. Fleisch darin 3–4 Tage zugedeckt kühlen, täglich wenden. Also spätestens am 20.12. starten.",
+      "Fleisch herausnehmen, gründlich trocken tupfen und salzen. Beize durchsieben und aufheben.",
+      "In heißem Butterschmalz rundum dunkel anbraten und herausnehmen.",
+      "Suppengrün und Zwiebeln würfeln und rösten, Tomatenmark 2 Min. mitrösten.",
+      "Mit etwas Beize ablöschen und einkochen, Fond zugeben, Braten einlegen und zugedeckt 2–2,5 Std. sanft schmoren.",
+      "Braten herausnehmen, Soße passieren. Zerbröselten Lebkuchen und Rosinen einrühren, 10 Min. köcheln und süß-sauer abschmecken.",
+      "Knödel formen und 20 Min. in heißem, nicht kochendem Salzwasser ziehen lassen. Rotkraut erwärmen, Braten quer zur Faser aufschneiden."
     ]
   }
 ];
@@ -638,7 +659,7 @@ function renderMenu(menu) {
       <div class="section-block">
         <h3>⚡ Geräte-Einsatz (Herd, Ofen &amp; Cosori TwinFry)</h3>
         <div class="device-grid">
-          ${menu.devices.map(d => `
+          ${menu.devices(count).map(d => `
             <div class="device-box">
               <strong>${d.device}</strong>
               ${d.text}
