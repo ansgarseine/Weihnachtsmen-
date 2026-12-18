@@ -1,0 +1,987 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Weihnachts-Menüplaner 2026</title>
+<style>
+  :root {
+    --bg: #faf7f2;
+    --card: #ffffff;
+    --primary: #7f1d1d;
+    --primary-light: #fef2f2;
+    --accent: #14532d;
+    --accent-light: #f0fdf4;
+    --gold: #b45309;
+    --text: #1f2937;
+    --muted: #6b7280;
+    --border: #e5e7eb;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.5;
+  }
+  header {
+    background: linear-gradient(135deg, #7f1d1d, #991b1b);
+    color: #fff;
+    padding: 18px 20px;
+    text-align: center;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.12);
+  }
+  header h1 { margin: 0; font-size: 1.45rem; }
+  header p { margin: 4px 0 0; font-size: 0.9rem; opacity: 0.9; }
+  .tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    padding: 12px 14px;
+    background: #fff;
+    border-bottom: 1px solid var(--border);
+    position: sticky;
+    top: 0;
+    z-index: 10;
+  }
+  .tab-btn {
+    border: 1px solid var(--border);
+    background: #f9fafb;
+    color: var(--text);
+    padding: 8px 12px;
+    border-radius: 999px;
+    font-size: 0.88rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.15s;
+  }
+  .tab-btn.active {
+    background: var(--primary);
+    color: #fff;
+    border-color: var(--primary);
+  }
+  .tab-btn.hidden-menu {
+    opacity: 0.45;
+    text-decoration: line-through;
+  }
+  .tab-btn.shop-tab {
+    background: var(--accent-light);
+    border-color: #bbf7d0;
+    color: var(--accent);
+  }
+  .tab-btn.shop-tab.active {
+    background: var(--accent);
+    color: #fff;
+    border-color: var(--accent);
+  }
+  main {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 18px 14px 60px;
+  }
+  .card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 18px;
+    margin-bottom: 16px;
+    box-shadow: 0 1px 4px rgba(0,0,0,0.04);
+  }
+  .menu-header {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    border-bottom: 1px solid var(--border);
+    padding-bottom: 14px;
+    margin-bottom: 14px;
+  }
+  .menu-title h2 { margin: 0; font-size: 1.3rem; color: var(--primary); }
+  .menu-title .sub { font-size: 0.9rem; color: var(--muted); margin-top: 2px; }
+  .controls {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+  }
+  .portion-box {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: var(--primary-light);
+    border: 1px solid #fecaca;
+    padding: 6px 12px;
+    border-radius: 10px;
+    font-weight: 600;
+  }
+  .portion-box button {
+    width: 30px;
+    height: 30px;
+    border: none;
+    border-radius: 8px;
+    background: var(--primary);
+    color: #fff;
+    font-size: 1.1rem;
+    font-weight: bold;
+    cursor: pointer;
+  }
+  .portion-box input {
+    width: 48px;
+    text-align: center;
+    font-size: 1rem;
+    font-weight: bold;
+    border: 1px solid #fca5a5;
+    border-radius: 6px;
+    padding: 4px;
+  }
+  .btn {
+    border: 1px solid var(--border);
+    background: #fff;
+    color: var(--text);
+    padding: 8px 12px;
+    border-radius: 8px;
+    font-size: 0.88rem;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  .btn-danger {
+    color: #b91c1c;
+    border-color: #fecaca;
+    background: #fef2f2;
+  }
+  .btn-restore {
+    color: var(--accent);
+    border-color: #bbf7d0;
+    background: var(--accent-light);
+  }
+  .btn-bring {
+    background: #37a000;
+    color: #fff;
+    border-color: #37a000;
+  }
+  .btn-primary {
+    background: var(--primary);
+    color: #fff;
+    border-color: var(--primary);
+  }
+  .section-block { margin-top: 16px; }
+  .section-block h3 {
+    margin: 0 0 8px;
+    font-size: 1.05rem;
+    color: #111827;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  ul.ing-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+    gap: 6px 14px;
+  }
+  ul.ing-list li {
+    padding: 5px 8px;
+    background: #f9fafb;
+    border-radius: 6px;
+    font-size: 0.93rem;
+  }
+  .qty { font-weight: 700; color: var(--primary); }
+  .device-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 10px;
+    margin-top: 10px;
+  }
+  .device-box {
+    background: #fffbeb;
+    border: 1px solid #fde68a;
+    border-radius: 10px;
+    padding: 12px;
+    font-size: 0.9rem;
+  }
+  .device-box strong { display: block; color: var(--gold); margin-bottom: 4px; }
+  .src { color: #9ca3af; font-size: 0.78rem; }
+  ol.steps { padding-left: 20px; margin: 8px 0 0; }
+  ol.steps li { margin-bottom: 6px; font-size: 0.94rem; }
+  .banner-excluded {
+    background: #fef2f2;
+    border: 1px dashed #f87171;
+    padding: 14px;
+    border-radius: 10px;
+    text-align: center;
+    margin-bottom: 14px;
+  }
+  .token-bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    align-items: center;
+    background: #f3f4f6;
+    padding: 12px;
+    border-radius: 10px;
+    margin-bottom: 14px;
+  }
+  .token-bar input {
+    flex: 1;
+    min-width: 210px;
+    padding: 8px 10px;
+    border: 1px solid #d1d5db;
+    border-radius: 8px;
+    font-family: monospace;
+  }
+  .cat-group { margin-top: 16px; }
+  .cat-group h4 {
+    margin: 0 0 8px;
+    padding-bottom: 4px;
+    border-bottom: 2px solid var(--border);
+    color: var(--accent);
+    font-size: 1rem;
+  }
+  .shop-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 8px 10px;
+    border-bottom: 1px solid #f3f4f6;
+    cursor: pointer;
+  }
+  .shop-item.checked span {
+    text-decoration: line-through;
+    color: var(--muted);
+  }
+  .shop-item input[type="checkbox"] {
+    width: 19px;
+    height: 19px;
+    accent-color: var(--accent);
+  }
+  .status-msg {
+    margin-top: 8px;
+    font-size: 0.88rem;
+    font-weight: 600;
+    color: var(--accent);
+  }
+  @media print {
+    .tabs, .token-bar, .no-print { display: none !important; }
+    body { background: #fff; }
+    .card { border: none; box-shadow: none; padding: 0; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>🎄 Weihnachts-Menüplaner 2026</h1>
+  <p>Open House (24.–26.12.) • Induktionsherd, 5-Ebenen-Umluftofen &amp; Cosori Dual TwinFry 10L</p>
+</header>
+
+<nav class="tabs" id="tabBar"></nav>
+<main id="appMain"></main>
+
+<script>
+const MENUS = [
+  {
+    id: "maronensuppe",
+    tabLabel: "🥣 Maronensuppe",
+    title: "Vorspeise: Cremige Maronensuppe mit knusprigem Speck",
+    subtitle: "Für alle Feiertage vorkochbar – Toppings stehen zur Selbstbedienung bereit",
+    defaultServings: 8,
+    ingredients: [
+      { name: "Vorgegarte Maronen (vakuumiert)", amount: 125, unit: "g", cat: "Obst, Gemüse & Kräuter" },
+      { name: "Schalotten", amount: 0.5, unit: "Stück", cat: "Obst, Gemüse & Kräuter" },
+      { name: "Mehligkochende Kartoffeln", amount: 50, unit: "g", cat: "Obst, Gemüse & Kräuter" },
+      { name: "Butter", amount: 10, unit: "g", cat: "Kühlregal & Milchprodukte" },
+      { name: "Gemüse- oder Geflügelfond", amount: 200, unit: "ml", cat: "Vorrat & Konserven" },
+      { name: "Schlagsahne", amount: 50, unit: "ml", cat: "Kühlregal & Milchprodukte" },
+      { name: "Frühstücksspeck (Bacon-Scheiben)", amount: 1.5, unit: "Scheiben", cat: "Fleisch & Wurst" },
+      { name: "Muskatnuss, Salz & Pfeffer", amount: 1, unit: "Prise", cat: "Gewürze & Öle", fixed: true }
+    ],
+    devices: n => [
+      { device: 'Induktionsherd', text: `Suppe am 23.12. vorkochen, bei Bedarf sanft erhitzen (ca. ${(n*0.35).toFixed(1).replace(".",",")} l). ${n<=14?"Ein großer Topf reicht.":"Für "+n+" Personen auf "+Math.ceil(n/14)+" großer Topf verteilen (oder nacheinander garen)."}` },
+      (n<=8 ? { device: 'Cosori Dual TwinFry', text: `Speck bei 190 °C 6–8 Min., ${n<=4?"eine Kammer reicht":"beide Kammern nutzen"}.` } : { device: 'Umluft-Backofen (5 Einschübe)', text: `Speck für ${n} Personen auf ${Math.ceil(n/10)} Blech(en) mit Backpapier bei 200 °C ca. 10–12 Min. knusprig backen.` })
+    ],
+    steps: [
+      "Schalotten fein würfeln. Kartoffeln schälen und in ca. 1 cm große Würfel schneiden, damit sie gleichmäßig garen.",
+      "Butter im großen Topf bei mittlerer Hitze schmelzen. Schalotten 3–4 Min. glasig dünsten, sie sollen nicht bräunen.",
+      "Maronen grob hacken, mit den Kartoffeln zugeben und 3 Min. mitrösten. Das gibt ein nussiges Aroma.",
+      "Mit Fond ablöschen, aufkochen und zugedeckt 20 Min. leise köcheln, bis sich die Kartoffeln leicht zerdrücken lassen.",
+      "Sahne zugeben und 1–2 Min. sehr fein pürieren. Ist die Suppe zu dick, mit etwas Fond oder Wasser verdünnen. Mit Salz, Pfeffer und Muskat abschmecken.",
+      "Speck knusprig garen (siehe Geräte-Einsatz), auf Küchenpapier abtropfen lassen und zerbröseln.",
+      "Vorkochen: Suppe rasch abkühlen und kühl lagern. Beim Aufwärmen auf kleiner Stufe rühren und einmal richtig heiß werden lassen. Speck und einen Klecks Sahne separat dazustellen."
+    ]
+  },
+  {
+    id: "rouladen",
+    tabLabel: "🥩 Rinderrouladen",
+    title: "Menü 1: Rinderrouladen mit Apfelrotkohl, Semmelknödeln & Schokotörtchen",
+    subtitle: "Klassische Hausmannskost – wird durch Aufwärmen noch zarter",
+    defaultServings: 6,
+    ingredients: [
+      { name: "Rinderrouladen (à ca. 180–200 g)", amount: 1, unit: "Stück", cat: "Fleisch & Wurst" },
+      { name: "Durchwachsener Räucherspeck (Scheiben)", amount: 2, unit: "Scheiben", cat: "Fleisch & Wurst" },
+      { name: "Mittelscharfer Senf", amount: 1.5, unit: "EL", cat: "Vorrat & Konserven" },
+      { name: "Zwiebeln", amount: 1, unit: "Stück", cat: "Obst, Gemüse & Kräuter" },
+      { name: "Gewürzgurken", amount: 1, unit: "Stück", cat: "Vorrat & Konserven" },
+      { name: "Suppengrün (Bund)", amount: 0.25, unit: "Bund", cat: "Obst, Gemüse & Kräuter" },
+      { name: "Tomatenmark", amount: 0.5, unit: "EL", cat: "Vorrat & Konserven" },
+      { name: "Trockener Rotwein", amount: 60, unit: "ml", cat: "Getränke & Wein" },
+      { name: "Rinderfond", amount: 120, unit: "ml", cat: "Vorrat & Konserven" },
+      { name: "Apfelrotkohl (Glas/Beutel)", amount: 150, unit: "g", cat: "Vorrat & Konserven" },
+      { name: "Preiselbeeren aus dem Glas", amount: 1, unit: "EL", cat: "Vorrat & Konserven" },
+      { name: "Altbackene Brötchen (für Semmelknödel)", amount: 1.25, unit: "Stück", cat: "Backwaren & Getreide" },
+      { name: "Milch (für Semmelknödel)", amount: 60, unit: "ml", cat: "Kühlregal & Milchprodukte" },
+      { name: "Eier (Größe M, für Knödel & Dessert)", amount: 1.5, unit: "Stück", cat: "Kühlregal & Milchprodukte" },
+      { name: "Zartbitterschokolade (min. 70 %, Dessert)", amount: 35, unit: "g", cat: "Backen & Süßes" },
+      { name: "Butter (für Knödel & Schokotörtchen)", amount: 40, unit: "g", cat: "Kühlregal & Milchprodukte" },
+      { name: "Zucker (für Schokotörtchen)", amount: 25, unit: "g", cat: "Backen & Süßes" },
+      { name: "Weizenmehl Type 405 (für Schokotörtchen)", amount: 15, unit: "g", cat: "Backwaren & Getreide" }
+    ],
+    devices: n => [
+      { device: 'Induktionsherd', text: `Rouladen am 23.12. schmoren. ${n<=8?"Ein Bräter reicht.":"Für "+n+" Personen auf "+Math.ceil(n/8)+" Bräter verteilen (oder nacheinander garen)."}` },
+      { device: 'Umluft-Backofen (5 Einschübe)', text: `Schokotörtchen bei 200 °C Umluft 10–12 Min. backen: ${n} Förmchen auf ${Math.ceil(n/12)} Blech(en).` },
+      { device: 'Cosori Dual TwinFry', text: `Nur für Reste: Knödelscheiben bei 180 °C ca. 6 Min. rösten, einlagig und bei Bedarf in mehreren Durchgängen.` }
+    ],
+    steps: [
+      "Rouladen trocken tupfen, ausbreiten, salzen, pfeffern und dünn mit Senf bestreichen. Mit Speck, Zwiebelstreifen und Gurke belegen.",
+      "Längsseiten etwas einschlagen, straff aufrollen und mit Rouladennadeln oder Küchengarn fixieren.",
+      "In heißem Öl oder Butterschmalz portionsweise rundum 6–8 Min. kräftig braun anbraten, dann herausnehmen.",
+      "Gewürfeltes Suppengrün und übrige Zwiebeln im Bratfett anrösten, Tomatenmark 2 Min. mitrösten. Mit Rotwein in zwei Portionen ablöschen und jeweils fast einkochen.",
+      "Fond angießen, Rouladen einlegen und zugedeckt 1,5–2 Std. leise schmoren, ab und zu wenden. Sie sind fertig, wenn eine Gabel leicht hineingleitet.",
+      "Rouladen herausnehmen, Soße durch ein Sieb streichen, nach Wunsch mit etwas angerührter Speisestärke binden und abschmecken.",
+      "Semmelknödel: Brötchen würfeln, mit warmer Milch übergießen, 15 Min. ziehen lassen. Mit Ei, gedünsteten Zwiebeln, Petersilie und Salz vermengen, mit nassen Händen formen und 20 Min. in siedendem (nicht sprudelndem) Salzwasser ziehen lassen. Erst einen Probeknödel garen.",
+      "Rotkohl mit Preiselbeeren 15 Min. sanft erhitzen.",
+      "Törtchen: Schokolade mit Butter schmelzen, Eier mit Zucker hell-schaumig schlagen, Schokomasse und Mehl unterheben. In gefettete Förmchen zu ¾ füllen, kalt stellen und vor dem Servieren backen. Kalt aus dem Kühlschrank eher 12 Min."
+    ]
+  },
+  {
+    id: "schweinefilet",
+    tabLabel: "🥓 Schweinefilet",
+    title: "Menü 2: Schweinefilet im Speckmantel, Pilzrahm, Kroketten & Spekulatius-Tiramisu",
+    subtitle: "Gut vorzubereiten für kleckerweise eintreffende Gäste",
+    defaultServings: 6,
+    ingredients: [
+      { name: "Schweinefilet", amount: 180, unit: "g", cat: "Fleisch & Wurst" },
+      { name: "Frühstücksspeck (für Speckmantel)", amount: 2.5, unit: "Scheiben", cat: "Fleisch & Wurst" },
+      { name: "Braune Champignons", amount: 120, unit: "g", cat: "Obst, Gemüse & Kräuter" },
+      { name: "Schalotten", amount: 0.5, unit: "Stück", cat: "Obst, Gemüse & Kräuter" },
+      { name: "Schlagsahne", amount: 75, unit: "ml", cat: "Kühlregal & Milchprodukte" },
+      { name: "Kalbs- oder Gemüsefond", amount: 50, unit: "ml", cat: "Vorrat & Konserven" },
+      { name: "Kroketten oder Herzoginkartoffeln (TK)", amount: 180, unit: "g", cat: "Tiefkühl" },
+      { name: "Mascarpone (Dessert)", amount: 65, unit: "g", cat: "Kühlregal & Milchprodukte" },
+      { name: "Magerquark (Dessert)", amount: 40, unit: "g", cat: "Kühlregal & Milchprodukte" },
+      { name: "Gewürzspekulatius (Dessert)", amount: 35, unit: "g", cat: "Backen & Süßes" },
+      { name: "Starker Espresso (kalt, Dessert)", amount: 30, unit: "ml", cat: "Getränke & Wein" },
+      { name: "Puderzucker & Backkakao (Dessert)", amount: 15, unit: "g", cat: "Backen & Süßes" }
+    ],
+    devices: n => [
+      ...(n<=3 ? [{ device: 'Cosori Dual TwinFry', text: `Kammer 1: Medaillons bei 180 °C 12–15 Min. | Kammer 2: Kroketten bei 195 °C ca. 14 Min. (Sync Finish).` }] : n<=6 ? [{ device: 'Cosori Dual TwinFry', text: `Medaillons auf beide Kammern verteilen, einlagig, 180 °C 12–15 Min.` }, { device: 'Umluft-Backofen (5 Einschübe)', text: `Kroketten auf ${Math.ceil(n/4)} Blech(en) bei 200 °C Umluft ca. 20–25 Min., nach der Hälfte wenden.` }] : [{ device: 'Umluft-Backofen (5 Einschübe)', text: `Für ${n} Personen reicht die Cosori nicht. Bei 200 °C Umluft: Kroketten auf ${Math.ceil(n/4)} Blech(en) 20–25 Min., Medaillons auf ${Math.ceil(n/8)} Blech(en) 15–18 Min. (nach den Kroketten einschieben). ${Math.ceil(n/4)+Math.ceil(n/8)>5?"Mehr als 5 Bleche: in zwei Durchgängen garen.":"Alles passt gleichzeitig; bei vollem Ofen Bleche einmal tauschen und etwas mehr Zeit einplanen."}` }]),
+      { device: 'Induktionsherd', text: `Pilzrahmsoße vorab kochen und warmhalten. ${n<=12?"Ein breiter Topf reicht.":"Für "+n+" Personen auf "+Math.ceil(n/12)+" breiter Topf verteilen (oder nacheinander garen)."}` }
+    ],
+    steps: [
+      "Dessert am Vortag: Mascarpone, Quark und Puderzucker glatt rühren. Spekulatius nur kurz in kalten Espresso tauchen, abwechselnd mit der Creme in Gläser schichten und mindestens 4 Std. kühlen. Erst vor dem Servieren mit Kakao bestäuben.",
+      "Champignons trocken putzen und in Scheiben schneiden, Schalotten fein würfeln.",
+      "Pilze in heißer Pfanne portionsweise ohne Gedränge 5–6 Min. braun braten, Schalotten kurz mitdünsten. Erst danach salzen.",
+      "Mit Fond ablöschen, fast zur Hälfte einkochen, Sahne zugeben und 5–8 Min. sämig köcheln. Mit Salz, Pfeffer und nach Geschmack etwas Senf oder Zitrone abschmecken.",
+      "Filet von Sehnen und Silberhaut befreien, in ca. 3 cm dicke Medaillons schneiden, mit Speck umwickeln und bei Bedarf mit Zahnstocher fixieren. Pfeffern, wenig salzen.",
+      "Optional die Medaillons je Seite 1 Min. scharf anbraten, das gibt mehr Aroma (dann Garzeit etwas verkürzen).",
+      "Medaillons und Kroketten wie im Geräte-Einsatz garen. Ziel sind 63 °C Kerntemperatur. Danach das Fleisch 5 Min. ruhen lassen."
+    ]
+  },
+  {
+    id: "kalbsbaeckchen",
+    tabLabel: "🍲 Kalbsbäckchen",
+    title: "Menü 3: Geschmorte Kalbsbäckchen mit Kartoffelgratin & Eis",
+    subtitle: "Butterzartes Schmorgericht + entspanntes Tag-3-Dessert ohne Backstress",
+    defaultServings: 6,
+    ingredients: [
+      { name: "Kalbsbäckchen (pariert)", amount: 220, unit: "g", cat: "Fleisch & Wurst" },
+      { name: "Wurzelgemüse (Karotten, Sellerie, Lauch)", amount: 100, unit: "g", cat: "Obst, Gemüse & Kräuter" },
+      { name: "Zwiebeln", amount: 0.75, unit: "Stück", cat: "Obst, Gemüse & Kräuter" },
+      { name: "Tomatenmark", amount: 0.5, unit: "EL", cat: "Vorrat & Konserven" },
+      { name: "Trockener Rotwein", amount: 80, unit: "ml", cat: "Getränke & Wein" },
+      { name: "Kalbs- oder Rinderfond", amount: 120, unit: "ml", cat: "Vorrat & Konserven" },
+      { name: "Vorwiegend festkochende Kartoffeln (Gratin)", amount: 220, unit: "g", cat: "Obst, Gemüse & Kräuter" },
+      { name: "Schlagsahne (Gratin)", amount: 75, unit: "ml", cat: "Kühlregal & Milchprodukte" },
+      { name: "Milch (Gratin)", amount: 40, unit: "ml", cat: "Kühlregal & Milchprodukte" },
+      { name: "Geriebener Gruyère oder Emmentaler", amount: 35, unit: "g", cat: "Kühlregal & Milchprodukte" },
+      { name: "Knoblauchzehe", amount: 0.25, unit: "Stück", cat: "Obst, Gemüse & Kräuter" },
+      { name: "Vanille- oder Walnusseis (Tag-3-Dessert)", amount: 120, unit: "ml", cat: "Tiefkühl" }
+    ],
+    devices: n => [
+      { device: 'Induktionsherd', text: `Bäckchen anbraten und 2,5–3 Std. schmoren. ${n<=8?"Ein Bräter reicht.":"Für "+n+" Personen auf "+Math.ceil(n/8)+" Bräter verteilen (oder nacheinander garen)."}` },
+      { device: 'Umluft-Backofen (5 Einschübe)', text: `Gratin bei 180 °C Umluft 45–60 Min. in ${Math.ceil(n/5)} Auflaufform(en) (ca. 30×20 cm), je eine pro Ebene.` }
+    ],
+    steps: [
+      "Bäckchen trocken tupfen, salzen und pfeffern. Portionsweise in heißem Butterschmalz rundum dunkel anbraten und herausnehmen.",
+      "Wurzelgemüse und Zwiebeln in ca. 1 cm Würfel schneiden, im Bratfett 8 Min. rösten. Tomatenmark 2 Min. mitrösten.",
+      "Mit Rotwein in zwei bis drei Portionen ablöschen und jeweils sirupartig einkochen.",
+      "Fond angießen, Bäckchen einlegen (zu etwa ¾ bedeckt) und zugedeckt 2,5–3 Std. sehr sanft schmoren. Fertig, wenn sie sich mit der Gabel fast zerteilen lassen.",
+      "Fleisch herausnehmen, Soße passieren, einkochen und abschmecken. Bäckchen wieder einlegen. Am Vortag zubereitet schmecken sie noch besser.",
+      "Gratin: Kartoffeln schälen und 2–3 mm dünn hobeln, nicht wässern (die Stärke bindet). Sahne, Milch, Knoblauch, Salz, Pfeffer und Muskat verrühren.",
+      "Kartoffeln dachziegelartig in gefettete Formen schichten, Mischung darübergießen, Käse aufstreuen. Backen, bis ein Messer ohne Widerstand hineingeht; bräunt es zu früh, mit Alufolie abdecken. Vor dem Servieren 10 Min. ruhen lassen.",
+      "Dessert: Eis 10 Min. vorher antauen lassen, nach Wunsch mit heißen Kirschen oder Espresso servieren."
+    ]
+  },
+  {
+    id: "rinderbraten",
+    tabLabel: "🍖 Rinderbraten",
+    title: "Menü 4 (Alternative): Klassischer Burgunder-Rinderbraten mit Rotkohl, Knödeln & Eis",
+    subtitle: "Großer Schmorbraten für viele Hungrige – ideal zum Vorbereiten am 23.12.",
+    defaultServings: 6,
+    ingredients: [
+      { name: "Rinderschmorbraten (z. B. Bug oder Tafelspitz-Stück)", amount: 220, unit: "g", cat: "Fleisch & Wurst" },
+      { name: "Suppengrün (Bund)", amount: 0.25, unit: "Bund", cat: "Obst, Gemüse & Kräuter" },
+      { name: "Zwiebeln", amount: 0.75, unit: "Stück", cat: "Obst, Gemüse & Kräuter" },
+      { name: "Tomatenmark", amount: 0.5, unit: "EL", cat: "Vorrat & Konserven" },
+      { name: "Burgunder-Rotwein", amount: 80, unit: "ml", cat: "Getränke & Wein" },
+      { name: "Rinderfond", amount: 120, unit: "ml", cat: "Vorrat & Konserven" },
+      { name: "Apfelrotkohl (Glas/Beutel)", amount: 150, unit: "g", cat: "Vorrat & Konserven" },
+      { name: "Semmelknödel (Kochbeutel oder frisch)", amount: 1.5, unit: "Stück", cat: "Vorrat & Konserven" },
+      { name: "Speiseeis nach Wahl (Dessert)", amount: 120, unit: "ml", cat: "Tiefkühl" }
+    ],
+    devices: n => [
+      { device: 'Induktionsherd / Backofen', text: `Am 23.12. 2,5–3 Std. schmoren. ${n<=8?"Ein Bräter reicht.":"Auf "+Math.ceil(n/8)+" Bräter verteilen; im Ofen bei 160 °C Umluft zugedeckt haben sie gemeinsam Platz."}` }
+    ],
+    steps: [
+      "Braten 1 Std. vorher aus dem Kühlschrank nehmen, trocken tupfen, kräftig salzen und pfeffern.",
+      "In heißem Butterschmalz rundum 8–10 Min. dunkelbraun anbraten und herausnehmen.",
+      "Gewürfeltes Suppengrün und Zwiebeln rösten, Tomatenmark 2 Min. mitrösten. Mit Wein portionsweise ablöschen und einkochen.",
+      "Fond zugeben, Braten einlegen (etwa halb bedeckt) und zugedeckt 2,5–3 Std. leise schmoren, einmal pro Stunde wenden.",
+      "Über Nacht im Sud kühlen. Am nächsten Tag kalt quer zur Faser in ca. 1 cm Scheiben schneiden.",
+      "Soße entfetten, passieren, einkochen und abschmecken. Scheiben darin 20 Min. sanft erwärmen, nicht kochen.",
+      "Rotkohl erhitzen und Knödel nach Packung in siedendem Salzwasser garen. Zum Dessert Eis servieren."
+    ]
+  },
+  {
+    id: "tafelspitz",
+    tabLabel: "🥩 Tafelspitz",
+    title: "Menü 5: Klassischer Tafelspitz mit Bouillonkartoffeln & Meerrettichsoße",
+    subtitle: "Ultra-entspannter Topf für den Induktionsherd – bleibt stundenlang heiß & saftig",
+    defaultServings: 6,
+    ingredients: [
+      { name: "Tafelspitz (vom Rind, mit Fettdeckel)", amount: 220, unit: "g", cat: "Fleisch & Wurst" },
+      { name: "Markknochen (optional für kräftige Brühe)", amount: 0.5, unit: "Stück", cat: "Fleisch & Wurst" },
+      { name: "Suppengrün (Karotten, Sellerie, Lauch, Petersilie)", amount: 0.35, unit: "Bund", cat: "Obst, Gemüse & Kräuter" },
+      { name: "Zwiebel (ungeschält, halbiert)", amount: 0.25, unit: "Stück", cat: "Obst, Gemüse & Kräuter" },
+      { name: "Festkochende Kartoffeln", amount: 220, unit: "g", cat: "Obst, Gemüse & Kräuter" },
+      { name: "Butter", amount: 15, unit: "g", cat: "Kühlregal & Milchprodukte" },
+      { name: "Weizenmehl Type 405", amount: 10, unit: "g", cat: "Backwaren & Getreide" },
+      { name: "Schlagsahne", amount: 40, unit: "ml", cat: "Kühlregal & Milchprodukte" },
+      { name: "Tafelmeerrettich (aus dem Glas)", amount: 1.5, unit: "EL", cat: "Vorrat & Konserven" },
+      { name: "Schnittlauch (frisch)", amount: 0.25, unit: "Bund", cat: "Obst, Gemüse & Kräuter" },
+      { name: "Lorbeerblatt, Pfefferkörner & Piment", amount: 1, unit: "Prise", cat: "Gewürze & Öle", fixed: true }
+    ],
+    devices: n => [
+      { device: 'Induktionsherd', text: `Tafelspitz 2,5–3 Std. knapp unter dem Siedepunkt ziehen lassen. ${n<=12?"Ein großer Topf (ca. 10 l) reicht.":"Für "+n+" Personen auf "+Math.ceil(n/12)+" großer Topf (ca. 10 l) verteilen (oder nacheinander garen)."}` },
+      (n<=4 ? { device: 'Cosori Dual TwinFry', text: `Optional: gegarte Kartoffeln in beiden Kammern bei 190 °C ca. 10 Min. mit Butter und Rosmarin rösten.` } : { device: 'Umluft-Backofen (5 Einschübe)', text: `Optional: gegarte Kartoffeln auf ${Math.ceil(n/5)} Blech(en) bei 210 °C Umluft ca. 20 Min. mit Butter und Rosmarin rösten.` })
+    ],
+    steps: [
+      "Zwiebel mit Schale halbieren und mit der Schnittfläche im trockenen Topf dunkelbraun rösten.",
+      "Wasser aufgießen, bis das Fleisch später gut bedeckt ist. Markknochen, Gewürze und Salz zugeben und aufkochen.",
+      "Tafelspitz einlegen, Hitze reduzieren, sodass nur kleine Bläschen aufsteigen. Ca. 2 Std. offen ziehen lassen, Schaum abschöpfen.",
+      "Geputztes Suppengrün zugeben und 45–60 Min. weitergaren, bis eine Gabel leicht hineingeht.",
+      "Kartoffeln schälen, in Würfel schneiden und in abgeschöpfter Brühe ca. 20 Min. garen.",
+      "Soße: Butter schmelzen, Mehl 1–2 Min. hell anschwitzen, nach und nach ca. 100 ml Brühe pro Person und die Sahne einrühren. 5–10 Min. köcheln, Meerrettich erst am Ende unterrühren und abschmecken.",
+      "Fleisch 10 Min. ruhen lassen, quer zur Faser in Scheiben schneiden, mit etwas Brühe beträufeln und mit Schnittlauch servieren."
+    ]
+  },
+  {
+    id: "sauerbraten",
+    tabLabel: "🍖 Sauerbraten",
+    title: "Menü 6: Rheinischer/Klassischer Sauerbraten mit Kartoffelknödeln & Rotkraut",
+    subtitle: "Festtags-Klassiker mit aromatischer Soße – ideal zum Vorkochen",
+    defaultServings: 6,
+    ingredients: [
+      { name: "Rinder-Sauerbraten (eingelegt oder zum Einlegen)", amount: 220, unit: "g", cat: "Fleisch & Wurst" },
+      { name: "Suppengrün (Bund)", amount: 0.25, unit: "Bund", cat: "Obst, Gemüse & Kräuter" },
+      { name: "Zwiebeln", amount: 0.75, unit: "Stück", cat: "Obst, Gemüse & Kräuter" },
+      { name: "Tomatenmark", amount: 0.5, unit: "EL", cat: "Vorrat & Konserven" },
+      { name: "Trockener Rotwein", amount: 75, unit: "ml", cat: "Getränke & Wein" },
+      { name: "Rinderfond", amount: 120, unit: "ml", cat: "Vorrat & Konserven" },
+      { name: "Soßenlebkuchen oder Printen (zum Binden)", amount: 15, unit: "g", cat: "Backen & Süßes" },
+      { name: "Rosinen (optional)", amount: 10, unit: "g", cat: "Backen & Süßes" },
+      { name: "Apfelrotkraut (Glas/Beutel)", amount: 150, unit: "g", cat: "Vorrat & Konserven" },
+      { name: "Kartoffelknödel-Teig (Kühlregal) oder Knödel", amount: 200, unit: "g", cat: "Kühlregal & Milchprodukte" }
+    ],
+    devices: n => [
+      { device: 'Induktionsherd / Backofen', text: `2–2,5 Std. schmoren, gern am Vortag. ${n<=8?"Ein Bräter reicht.":"Auf "+Math.ceil(n/8)+" Bräter verteilen; im Ofen bei 160 °C Umluft zugedeckt haben sie gemeinsam Platz."}` },
+      { device: 'Cosori Dual TwinFry', text: `Nur für Reste: Knödelscheiben bei 185 °C ca. 8 Min., einlagig und bei Bedarf in mehreren Durchgängen.` }
+    ],
+    steps: [
+      "Falls nicht fertig eingelegt: Rotwein, Rotweinessig und Wasser zu gleichen Teilen mit Zwiebeln, Lorbeer, Nelken, Wacholder und Pfeffer aufkochen, abkühlen lassen. Fleisch darin 3–4 Tage zugedeckt kühlen, täglich wenden. Also spätestens am 20.12. starten.",
+      "Fleisch herausnehmen, gründlich trocken tupfen und salzen. Beize durchsieben und aufheben.",
+      "In heißem Butterschmalz rundum dunkel anbraten und herausnehmen.",
+      "Suppengrün und Zwiebeln würfeln und rösten, Tomatenmark 2 Min. mitrösten.",
+      "Mit etwas Beize ablöschen und einkochen, Fond zugeben, Braten einlegen und zugedeckt 2–2,5 Std. sanft schmoren.",
+      "Braten herausnehmen, Soße passieren. Zerbröselten Lebkuchen und Rosinen einrühren, 10 Min. köcheln und süß-sauer abschmecken.",
+      "Knödel formen und 20 Min. in heißem, nicht kochendem Salzwasser ziehen lassen. Rotkraut erwärmen, Braten quer zur Faser aufschneiden."
+    ]
+  }
+];
+
+const STORAGE_KEY = "weihnachts_menue_v7_state";
+
+function loadState() {
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if (raw) return JSON.parse(raw);
+  } catch (e) {}
+  const servings = {};
+  MENUS.forEach(m => servings[m.id] = m.defaultServings);
+  return {
+    activeTab: "maronensuppe",
+    servings,
+    excluded: [],
+    checkedItems: {},
+    githubToken: ""
+  };
+}
+
+let state = loadState();
+state.excluded = (state.excluded || []).filter(id => MENUS.some(m => m.id === id));
+MENUS.forEach(m => {
+  if (typeof state.servings[m.id] !== "number") state.servings[m.id] = m.defaultServings;
+});
+
+function saveState() {
+  try {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+  } catch (e) {}
+}
+
+function formatQty(val, fixed) {
+  if (fixed) return "";
+  if (val >= 100) return Math.round(val);
+  const rounded = Math.round(val * 10) / 10;
+  return rounded % 1 === 0 ? rounded.toString() : rounded.toFixed(1).replace(".", ",");
+}
+
+function renderTabs() {
+  const bar = document.getElementById("tabBar");
+  bar.innerHTML = "";
+  MENUS.forEach(m => {
+    const isExcluded = state.excluded.includes(m.id);
+    const btn = document.createElement("button");
+    btn.className = "tab-btn" + (state.activeTab === m.id ? " active" : "") + (isExcluded ? " hidden-menu" : "");
+    btn.textContent = m.tabLabel;
+    btn.onclick = () => {
+      state.activeTab = m.id;
+      saveState();
+      render();
+    };
+    bar.appendChild(btn);
+  });
+
+  const shopBtn = document.createElement("button");
+  shopBtn.className = "tab-btn shop-tab" + (state.activeTab === "shopping" ? " active" : "");
+  shopBtn.textContent = "🛒 Einkaufsliste";
+  shopBtn.onclick = () => {
+    state.activeTab = "shopping";
+    saveState();
+    render();
+  };
+  bar.appendChild(shopBtn);
+}
+
+const CANON = [
+  [/^zwiebel/i, "Zwiebeln"],
+  [/^(trockener |burgunder-)?rotwein/i, "Rotwein, trocken"],
+  [/rinderfond/i, "Rinder- oder Kalbsfond"],
+  [/^suppengrün/i, "Suppengrün (Karotten, Sellerie, Lauch)"],
+  [/^(vorwiegend )?festkochende kartoffeln/i, "Festkochende Kartoffeln"],
+  [/^apfelrot/i, "Apfelrotkohl (Glas/Beutel)"],
+  [/^schlagsahne/i, "Schlagsahne"],
+  [/^butter/i, "Butter"],
+  [/^milch/i, "Milch"],
+  [/^weizenmehl/i, "Weizenmehl Type 405"],
+  [/^eier/i, "Eier (Größe M)"],
+  [/^frühstücksspeck/i, "Frühstücksspeck (Bacon-Scheiben)"],
+  [/^(vanille|speiseeis)/i, "Speiseeis nach Wahl"]
+];
+function canonName(name) {
+  const hit = CANON.find(([re]) => re.test(name));
+  return hit ? hit[1] : name;
+}
+function shopQty(val, unit) {
+  if (["Stück", "Scheiben", "Bund", "EL"].includes(unit)) return Math.ceil(val - 1e-9);
+  if (val >= 100) return Math.ceil(val / 10) * 10;
+  return Math.ceil(val);
+}
+function lineFor(item) {
+  return item.fixed ? item.name : `${shopQty(item.total, item.unit)} ${item.unit} ${item.name}`;
+}
+function buildAggregatedShoppingList() {
+  const map = new Map();
+  MENUS.filter(m => !state.excluded.includes(m.id)).forEach(menu => {
+    const count = state.servings[menu.id] || menu.defaultServings;
+    menu.ingredients.forEach(ing => {
+      const name = canonName(ing.name);
+      const key = `${name}__${ing.unit}`;
+      if (!map.has(key)) {
+        map.set(key, { key, name, unit: ing.unit, cat: ing.cat, total: 0, fixed: !!ing.fixed, sources: [] });
+      }
+      const e = map.get(key);
+      if (!ing.fixed) e.total += ing.amount * count;
+      if (!e.sources.includes(menu.tabLabel)) e.sources.push(menu.tabLabel);
+    });
+  });
+  return Array.from(map.values());
+}
+
+function renderMenu(menu) {
+  const isExcluded = state.excluded.includes(menu.id);
+  const count = state.servings[menu.id];
+  const main = document.getElementById("appMain");
+
+  let html = "";
+  if (isExcluded) {
+    html += `
+      <div class="banner-excluded">
+        <strong>Dieses Menü ist aktuell aus eurer Planung &amp; Einkaufsliste ausgeblendet.</strong><br>
+        <button class="btn btn-restore" style="margin-top:8px;" onclick="toggleExclude('${menu.id}')">✅ Menü wieder aktivieren</button>
+      </div>
+    `;
+  }
+
+  html += `
+    <div class="card">
+      <div class="menu-header">
+        <div class="menu-title">
+          <h2>${menu.title}</h2>
+          <div class="sub">${menu.subtitle}</div>
+        </div>
+        <div class="controls">
+          <div class="portion-box">
+            <span>Personen:</span>
+            <button onclick="changeServings('${menu.id}', -1)">−</button>
+            <input type="number" min="1" max="50" value="${count}" onchange="setServings('${menu.id}', this.value)">
+            <button onclick="changeServings('${menu.id}', 1)">+</button>
+          </div>
+          ${isExcluded
+            ? `<button class="btn btn-restore" onclick="toggleExclude('${menu.id}')">✅ Wieder aufnehmen</button>`
+            : `<button class="btn btn-danger" onclick="toggleExclude('${menu.id}')">🗑️ Aus Menü entfernen</button>`
+          }
+        </div>
+      </div>
+
+      <div class="section-block">
+        <h3>📝 Zutaten für ${count} Personen</h3>
+        <ul class="ing-list">
+          ${menu.ingredients.map(ing => {
+            const q = ing.fixed ? "" : `<span class="qty">${formatQty(ing.amount * count, false)} ${ing.unit}</span> `;
+            return `<li>${q}${ing.name}</li>`;
+          }).join("")}
+        </ul>
+      </div>
+
+      <div class="section-block">
+        <h3>⚡ Geräte-Einsatz (Herd, Ofen &amp; Cosori TwinFry)</h3>
+        <div class="device-grid">
+          ${menu.devices(count).map(d => `
+            <div class="device-box">
+              <strong>${d.device}</strong>
+              ${d.text}
+            </div>
+          `).join("")}
+        </div>
+      </div>
+
+      <div class="section-block">
+        <h3>👨‍🍳 Zubereitung</h3>
+        <ol class="steps">
+          ${menu.steps.map(s => `<li>${s}</li>`).join("")}
+        </ol>
+      </div>
+    </div>
+  `;
+  main.innerHTML = html;
+}
+
+function renderShopping() {
+  const main = document.getElementById("appMain");
+  const items = buildAggregatedShoppingList();
+  const activeMenus = MENUS.filter(m => !state.excluded.includes(m.id));
+
+  const categories = {};
+  items.forEach(item => {
+    if (!categories[item.cat]) categories[item.cat] = [];
+    categories[item.cat].push(item);
+  });
+
+  let listHtml = "";
+  if (items.length === 0) {
+    listHtml = `<p>Aktuell sind alle Menüs ausgeblendet. Aktiviere oben mindestens ein Menü, um die Einkaufsliste zu berechnen.</p>`;
+  } else {
+    Object.keys(categories).sort().forEach(cat => {
+      listHtml += `<div class="cat-group"><h4>${cat}</h4>`;
+      categories[cat].forEach(item => {
+        const checked = !!state.checkedItems[item.key];
+        const label = lineFor(item);
+        listHtml += `
+          <label class="shop-item ${checked ? "checked" : ""}">
+            <input type="checkbox" ${checked ? "checked" : ""} onchange="toggleCheck('${encodeURIComponent(item.key)}')">
+            <span>${label}<small class="src"> – ${item.sources.join(', ')}</small></span>
+          </label>
+        `;
+      });
+      listHtml += `</div>`;
+    });
+  }
+
+  main.innerHTML = `
+    <div class="card">
+      <div class="menu-header">
+        <div class="menu-title">
+          <h2>🛒 Gesamteinkaufsliste</h2>
+          <div class="sub">Aktive Menüs: ${activeMenus.map(m => m.tabLabel + " (" + state.servings[m.id] + " P.)").join(" • ") || "Keine"}</div>
+        </div>
+        <div class="controls no-print">
+          <button class="btn btn-bring" onclick="sendToBring()">📲 An Bring! senden</button>
+          <button class="btn" onclick="shareOrCopyList()">📤 Teilen / Kopieren</button>
+          <button class="btn" onclick="window.print()">🖨️ Drucken</button>
+          <button class="btn btn-danger" onclick="resetAll()">↺ Alles auf Anfang</button>
+        </div>
+      </div>
+
+      <div class="token-bar no-print">
+        <label for="ghToken"><strong>🔑 GitHub-Token (public_repo, für Bring!):</strong></label>
+        <input id="ghToken" type="password" placeholder="Token mit public_repo-Recht (bleibt lokal gespeichert)" value="${state.githubToken || ""}" onchange="updateToken(this.value)">
+        <button class="btn" onclick="toggleTokenVisibility()">👁️</button>
+      </div>
+      <div id="statusArea" class="status-msg no-print"></div>
+
+      ${listHtml}
+    </div>
+  `;
+}
+
+function getOpenShoppingLines() {
+  const items = buildAggregatedShoppingList();
+  return items
+    .filter(item => !state.checkedItems[item.key])
+    .map(lineFor);
+}
+
+function getBringLines() {
+  return buildAggregatedShoppingList()
+    .filter(item => !state.checkedItems[item.key])
+    .map(item => {
+      if (item.fixed) return item.name;
+      const q = shopQty(item.total, item.unit);
+      return /^(g|kg|mg|ml|l)$/.test(item.unit) ? `${q}${item.unit} ${item.name}` : `${q} ${item.unit} ${item.name}`;
+    });
+}
+
+function escapeHtml(t) {
+  return String(t).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+}
+
+function createBringRecipeHtml(lines, buildId) {
+  const recipe = {
+    "@context": "https://schema.org",
+    "@type": "Recipe",
+    "name": "Weihnachts-Einkaufsliste",
+    "author": { "@type": "Organization", "name": "Weihnachts-Menüplaner" },
+    "recipeYield": "1 Portionen",
+    "recipeIngredient": lines,
+    "recipeInstructions": [{ "@type": "HowToStep", "text": "Übernimm die aufgeführten Zutaten in deine Bring!-Einkaufsliste." }]
+  };
+  const jsonLd = JSON.stringify(recipe).replace(/</g, "\\u003c");
+  return `<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="build-id" content="${buildId}">
+  <title>Weihnachts-Einkaufsliste</title>
+  <script type="application/ld+json">${jsonLd}<\/script>
+</head>
+<body>
+  <h1>Weihnachts-Einkaufsliste</h1>
+  <ul>${lines.map(l => `<li>${escapeHtml(l)}</li>`).join("")}</ul>
+</body>
+</html>`;
+}
+
+function encodeBase64UTF8(value) {
+  const bytes = new TextEncoder().encode(value);
+  let binary = "";
+  bytes.forEach(b => { binary += String.fromCharCode(b); });
+  return btoa(binary);
+}
+
+// Veröffentlicht die Liste als Seite im eigenen GitHub-Pages-Repo (wie im Wochenplaner).
+async function publishViaPages(lines, token, status) {
+  const owner = location.hostname.split(".")[0];
+  const repo = location.pathname.split("/").filter(Boolean)[0];
+  const path = "bring-einkaufsliste.html";
+  const apiUrl = `https://api.github.com/repos/${owner}/${repo}/contents/${path}`;
+  const headers = {
+    "Authorization": `Bearer ${token}`,
+    "Accept": "application/vnd.github+json",
+    "X-GitHub-Api-Version": "2022-11-28",
+    "Content-Type": "application/json"
+  };
+  const cur = await fetch(apiUrl, { headers });
+  let sha = "";
+  if (cur.ok) sha = (await cur.json()).sha || "";
+  else if (cur.status !== 404) throw new Error(`${path} konnte nicht geprüft werden (HTTP ${cur.status}). Token mit public_repo-Recht?`);
+  const buildId = String(Date.now());
+  const put = await fetch(apiUrl, {
+    method: "PUT",
+    headers,
+    body: JSON.stringify({
+      message: "Aktualisiere Bring!-Einkaufsliste",
+      content: encodeBase64UTF8(createBringRecipeHtml(lines, buildId)),
+      ...(sha ? { sha } : {})
+    })
+  });
+  const res = await put.json().catch(() => ({}));
+  if (!put.ok) throw new Error(res.message || `Veröffentlichen fehlgeschlagen (HTTP ${put.status}). Token mit public_repo-Recht?`);
+  status.textContent = "Liste wird veröffentlicht (ca. 20 Sek.) …";
+  const pageUrl = `${location.origin}/${repo}/${path}`;
+  const marker = `<meta name="build-id" content="${buildId}">`;
+  const deadline = Date.now() + 60000;
+  while (Date.now() < deadline) {
+    try {
+      const r = await fetch(`${pageUrl}?v=${Date.now()}`, { cache: "no-store" });
+      if (r.ok && (await r.text()).includes(marker)) return `${pageUrl}?v=${buildId}`;
+    } catch (e) {}
+    await new Promise(r => setTimeout(r, 3000));
+  }
+  throw new Error("Die Liste war nach 60 Sekunden noch nicht auf GitHub Pages online. Bitte erneut versuchen.");
+}
+
+// Fallback, falls die App nicht auf GitHub Pages läuft.
+async function publishViaGist(lines, token) {
+  const buildId = String(Date.now());
+  const res = await fetch("https://api.github.com/gists", {
+    method: "POST",
+    headers: { "Authorization": `Bearer ${token}`, "Accept": "application/vnd.github+json", "Content-Type": "application/json" },
+    body: JSON.stringify({ description: "Weihnachts-Einkaufsliste", public: true, files: { "bring-einkaufsliste.html": { content: createBringRecipeHtml(lines, buildId) } } })
+  });
+  if (!res.ok) throw new Error(`GitHub API ${res.status}. Token mit gist-Recht?`);
+  return (await res.json()).files["bring-einkaufsliste.html"].raw_url;
+}
+
+async function sendToBring() {
+  const status = document.getElementById("statusArea");
+  const lines = getBringLines();
+  if (lines.length === 0) {
+    status.textContent = "Keine offenen (nicht abgehakten) Zutaten auf der Liste.";
+    return;
+  }
+  const token = (state.githubToken || "").trim();
+  if (!token) {
+    status.textContent = "Kein GitHub-Token hinterlegt – Liste wurde stattdessen geteilt/kopiert.";
+    shareOrCopyList();
+    return;
+  }
+  const menus = MENUS.filter(m => !state.excluded.includes(m.id)).map(m => m.tabLabel).join(", ");
+  status.textContent = `Bereite ${lines.length} Artikel aus ${menus} vor …`;
+  try {
+    const onPages = location.hostname.endsWith(".github.io") && location.pathname.split("/").filter(Boolean).length > 0;
+    const recipeUrl = onPages ? await publishViaPages(lines, token, status) : await publishViaGist(lines, token);
+    const bringUrl = "https://api.getbring.com/rest/bringrecipes/deeplink?url=" + encodeURIComponent(recipeUrl) + "&source=web&baseQuantity=1&requestedQuantity=1";
+    status.innerHTML = `✅ ${lines.length} Artikel bereit. <a class="btn btn-bring" style="display:inline-block;margin-top:8px;text-decoration:none;" href="${bringUrl}">🛒 Jetzt in Bring! öffnen</a>`;
+  } catch (err) {
+    status.textContent = `Fehler beim Bring!-Import: ${err.message}`;
+  }
+}
+
+async function shareOrCopyList() {
+  const status = document.getElementById("statusArea");
+  const lines = getOpenShoppingLines();
+  if (lines.length === 0) {
+    status.textContent = "Alle Artikel sind bereits abgehakt.";
+    return;
+  }
+  const text = lines.join("\n");
+  if (navigator.share) {
+    try {
+      await navigator.share({ title: "Weihnachts-Einkaufsliste 2026", text });
+      status.textContent = "Liste geteilt.";
+      return;
+    } catch (e) {}
+  }
+  try {
+    await navigator.clipboard.writeText(text);
+    status.textContent = "✅ Offene Einkaufsliste in die Zwischenablage kopiert (einfach in Bring! einfügen).";
+  } catch (e) {
+    status.textContent = "Kopieren nicht möglich – bitte manuell markieren.";
+  }
+}
+
+function changeServings(id, delta) {
+  state.servings[id] = Math.max(1, (state.servings[id] || 1) + delta);
+  saveState();
+  render();
+}
+
+function setServings(id, val) {
+  const num = parseInt(val, 10);
+  state.servings[id] = isNaN(num) || num < 1 ? 1 : num;
+  saveState();
+  render();
+}
+
+function toggleExclude(id) {
+  if (state.excluded.includes(id)) {
+    state.excluded = state.excluded.filter(x => x !== id);
+  } else {
+    state.excluded.push(id);
+  }
+  saveState();
+  render();
+}
+
+function toggleCheck(encodedKey) {
+  const key = decodeURIComponent(encodedKey);
+  state.checkedItems[key] = !state.checkedItems[key];
+  saveState();
+  render();
+}
+
+function updateToken(val) {
+  state.githubToken = val.trim();
+  saveState();
+}
+
+function toggleTokenVisibility() {
+  const inp = document.getElementById("ghToken");
+  if (inp) inp.type = inp.type === "password" ? "text" : "password";
+}
+
+function resetAll() {
+  if (!confirm("Personenzahlen, ausgeblendete Menüs und Einkaufs-Häkchen zurücksetzen? (Dein GitHub-Token bleibt erhalten)")) return;
+  const savedToken = state.githubToken || "";
+  const servings = {};
+  MENUS.forEach(m => servings[m.id] = m.defaultServings);
+  state = {
+    activeTab: "shopping",
+    servings,
+    excluded: [],
+    checkedItems: {},
+    githubToken: savedToken
+  };
+  saveState();
+  render();
+}
+
+function render() {
+  renderTabs();
+  if (state.activeTab === "shopping") {
+    renderShopping();
+  } else {
+    const menu = MENUS.find(m => m.id === state.activeTab) || MENUS[0];
+    renderMenu(menu);
+  }
+}
+
+render();
+</script>
+</body>
+</html>
